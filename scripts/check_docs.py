@@ -12,8 +12,15 @@ for name in docs:
     body = (root / name).read_text("utf-8")
     if base + "blob/main/" + name not in profile:
         raise SystemExit(f"Missing profile link to {name}")
-    if not re.search(r"[가-힣]", body) or not re.search(r"(?m)^[A-Z][a-z]+ ", body):
-        raise SystemExit(f"Include Korean and English paragraphs in {name}")
+    sections = re.split(r"(?m)^## (?=[가-힣])", body, maxsplit=1)
+    if (len(sections) != 2 or re.search(r"[가-힣]", sections[0])
+            or not re.match(r"# [A-Za-z]", sections[0])
+            or not re.search(r"(?m)^[A-Z][a-z]+ ", sections[0])
+            or not re.search(r"\n\n[^\n]*[가-힣]", sections[1])):
+        raise SystemExit(f"Place the full English section before the Korean translation in {name}")
+    links = [sorted(re.findall(r"\]\(([^)]+)\)", section)) for section in sections]
+    if links[0] != links[1]:
+        raise SystemExit(f"Provide the same destinations in both languages in {name}")
     for dest in re.findall(re.escape(base) + r"blob/main/([^\s)]+)", body):
         if not (root / dest).is_file():
             raise SystemExit(f"Broken link in {name}: {dest}")
