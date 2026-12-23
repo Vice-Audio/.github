@@ -1,8 +1,8 @@
 ![Vice Audio — Audio plug-ins and studio hardware](https://raw.githubusercontent.com/Vice-Audio/.github/main/profile/vice-audio.png)
 
-## Open-source audio libraries
+## C++ audio libraries
 
-Our header-only C++20 libraries cover three building blocks for audio software. Each release includes a source ZIP and `SHA256SUMS` so you can verify your download.
+Each header-only C++20 library includes a source ZIP and `SHA256SUMS`. The `v0.1.0-rc.2` releases use [MITNC-1.0](https://github.com/Vice-Audio/.github/blob/main/LICENSE), a source-available license with exclusions in Section 2. The `v0.1.0-rc.1` releases retain AGPL-3.0-only.
 
 | Library | What you can do with it | Downloads |
 | --- | --- | --- |
