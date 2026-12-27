@@ -2,10 +2,14 @@ name: Community docs
 on: [pull_request, workflow_dispatch]
 permissions:
   contents: read
+concurrency:
+  group: vice-1.4.0-community-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   documents:
     name: Community document checks
     runs-on: ubuntu-24.04
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
